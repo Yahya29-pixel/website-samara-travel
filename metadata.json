@@ -1,0 +1,6 @@
+{
+  "name": "Samara Travel",
+  "description": "Teman Perjalanan Menuju Baitullah — Layanan perjalanan ibadah Haji dan Umroh yang amanah, profesional, dan terencana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
