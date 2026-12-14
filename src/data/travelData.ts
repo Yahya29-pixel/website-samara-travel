@@ -1,10 +1,65 @@
-export const WHATSAPP_NUMBER = '6282142493279';
-export const WHATSAPP_DISPLAY = '082142493279';
+export const WHATSAPP_NUMBER = '628131369767';
+export const WHATSAPP_DISPLAY = '08131369767';
+
+export interface WhatsAppContact {
+  id: string;
+  region: string;
+  label: string;
+  display: string;
+  waNumber: string;
+  isPrimary?: boolean;
+}
+
+export const WHATSAPP_CONTACTS: WhatsAppContact[] = [
+  {
+    id: 'utama',
+    region: 'Nomor Utama',
+    label: 'Pusat Layanan Samara Travel',
+    display: '08131369767',
+    waNumber: '628131369767',
+    isPrimary: true,
+  },
+  {
+    id: 'bekasi',
+    region: 'Mitra Bekasi',
+    label: 'Layanan Wilayah Bekasi',
+    display: '082142493279',
+    waNumber: '6282142493279',
+  },
+  {
+    id: 'jakarta-1',
+    region: 'Mitra Jakarta',
+    label: 'Layanan Wilayah Jakarta 1',
+    display: '087862958978',
+    waNumber: '6287862958978',
+  },
+  {
+    id: 'jakarta-2',
+    region: 'Mitra Jakarta',
+    label: 'Layanan Wilayah Jakarta 2',
+    display: '085775885375',
+    waNumber: '6285775885375',
+  },
+  {
+    id: 'tangerang',
+    region: 'Mitra Tangerang',
+    label: 'Layanan Wilayah Tangerang',
+    display: '081281819370',
+    waNumber: '6281281819370',
+  },
+];
+
 export const SAMARA_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-30_at_11.40.00_d8c7f32e.jpeg';
 export const OFFICE_ADDRESS =
   'Jl. H.Damanhuri, Blok Ringin 5, Jl. Cibubur II No.111, RT.7/RW.3, Cibubur, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13720';
 export const NEM_TOUR_LOGO_URL = '/assets/aistudio/logo_nem_tour_5f9c2cba.jpeg';
 export const SK_PPIU_PDF_URL = '/assets/aistudio/SK_IZIN_PPIU_NEM_TOUR_2025_bba10dba.pdf';
+
+export const KETUA_SAMARA_INFO = {
+  name: 'H. Abdul Kholik',
+  role: 'Ketua Samara Travel',
+  photoUrl: '/assets/aistudio/cff121e3-1840-4ebc-bd47-e3291204f7a3_6453aacc.jfif',
+} as const;
 
 export const LEGAL_PARTNER_INFO = {
   partnerBrand: 'NEM Tour',
@@ -24,19 +79,28 @@ export const LEGAL_PARTNER_INFO = {
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Assalamu'alaikum Samara Travel. Saya ingin mendapatkan informasi mengenai paket perjalanan Haji dan Umroh. Mohon informasi lebih lanjut. Terima kasih.";
 
-export function buildWhatsAppUrl(customMessage?: string): string {
+export function buildWhatsAppUrl(
+  customMessage?: string,
+  targetWaNumber: string = WHATSAPP_NUMBER
+): string {
   const message = customMessage ?? DEFAULT_WHATSAPP_MESSAGE;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${targetWaNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildPackageWhatsAppUrl(packageName: string): string {
+export function buildPackageWhatsAppUrl(
+  packageName: string,
+  targetWaNumber: string = WHATSAPP_NUMBER
+): string {
   const message = `Assalamu'alaikum Samara Travel. Saya ingin mendapatkan informasi mengenai paket ${packageName}, termasuk jadwal, fasilitas, dan rincian biaya resmi. Mohon informasi lebih lanjut. Terima kasih.`;
-  return buildWhatsAppUrl(message);
+  return buildWhatsAppUrl(message, targetWaNumber);
 }
 
-export function buildHajjWhatsAppUrl(programName: string): string {
+export function buildHajjWhatsAppUrl(
+  programName: string,
+  targetWaNumber: string = WHATSAPP_NUMBER
+): string {
   const message = `Assalamu'alaikum Samara Travel. Saya ingin berkonsultasi mengenai program ${programName}, persyaratan dokumen, serta informasi jadwal dan estimasi biaya resmi. Terima kasih.`;
-  return buildWhatsAppUrl(message);
+  return buildWhatsAppUrl(message, targetWaNumber);
 }
 
 export const GENERATED_IMAGES = {
@@ -48,6 +112,26 @@ export const GENERATED_IMAGES = {
   luxuryHospitality: '/src/assets/images/dest_luxury_hospitality_1796107742484.jpg',
 } as const;
 
+export interface HeroBanner {
+  id: string;
+  imageUrl: string;
+  alt: string;
+}
+
+export const HERO_BANNERS: HeroBanner[] = [
+  {
+    id: 'banner-pintu-rumah-baitullah',
+    imageUrl: '/assets/aistudio/banner_website_676feff5.png',
+    alt: 'Samara Tour & Travel — Mengantarkan Anda dari Pintu Rumah ke Pintu Baitullah',
+  },
+  {
+    id: 'banner-umroh-bahagia',
+    imageUrl: '/assets/aistudio/banner_website_2_80d373ed.png',
+    alt: 'Samara Tour & Travel — Umroh Bahagia bersama Samara Travel menuju Baitullah dengan tenang, nyaman, dan penuh kebahagiaan',
+  },
+];
+
+export const UMRAH_REGULER_COVER_URL = '/assets/aistudio/poster_website_e48bad05.png';
 export const UMRAH_REGULER_POSTER_URL = '/assets/aistudio/poster_umroh_16d62e60.jpeg';
 
 export type UmrahCategory =
@@ -101,8 +185,8 @@ export const UMRAH_PACKAGES: UmrahPackage[] = [
     subtitle: 'Umrah Bersama Kami, Meraih Keberkahan di Tanah Suci',
     summary:
       'Wujudkan impian berkunjung ke Baitullah, melihat Ka’bah secara langsung, dan berziarah ke makam Rasulullah SAW dengan pelayanan ramah, fasilitas hotel bintang 5, serta bimbingan ibadah agar semakin khusyuk dan tenang.',
-    imageUrl: UMRAH_REGULER_POSTER_URL,
-    imageAlt: 'Poster resmi Umrah Mabrur Bersama Samara Tour & Travel keberangkatan Juni 2027',
+    imageUrl: UMRAH_REGULER_COVER_URL,
+    imageAlt: 'Cover resmi Umrah Mabrur Bersama Samara Tour & Travel keberangkatan Juni 2027',
     posterUrl: UMRAH_REGULER_POSTER_URL,
     posterAlt: 'Poster Program Umroh Reguler Juni 2027 Samara Tour & Travel',
     departure: 'Juni 2027',
@@ -469,51 +553,11 @@ export const ABOUT_TABS: AboutTab[] = [
   {
     id: 'tim-dokumentasi',
     label: 'Tim & Dokumentasi',
-    title: 'Tim Pelayanan & Arsip Kegiatan',
+    title: 'Pimpinan, Tim Pelayanan & Arsip Kegiatan',
     content: [
-      'Struktur tim konsultan perjalanan, pembimbing ibadah (H. Muhammad Kholik & tim muthawwif), dan koordinator lapangan disiapkan untuk mendampingi jamaah sejak tahap konsultasi awal hingga kembali ke Tanah Air.',
-      'Profil lengkap tim pelayanan beserta dokumentasi kegiatan manasik dan keberangkatan resmi akan diperbarui secara berkala melalui sistem pengelolaan konten kami.',
+      'Di bawah kepemimpinan H. Abdul Kholik sebagai Ketua Samara Travel, struktur tim konsultan perjalanan, pembimbing ibadah (H. Muhammad Kholik & tim muthawwif), serta koordinator lapangan mendampingi jamaah sejak tahap konsultasi awal hingga kembali ke Tanah Air.',
+      'Dokumentasi kegiatan manasik dan keberangkatan resmi jamaah diperbarui secara berkala melalui galeri dan kanal informasi resmi kami.',
     ],
-    statusNote: 'Slot Resmi — Siap Diisi Profil Tim Pelayanan & Dokumentasi Lapangan',
-  },
-];
-
-export interface TestimonialPlaceholder {
-  id: string;
-  slotLabel: string;
-  programTag: string;
-  quote: string;
-  jamaahName: string;
-  originNote: string;
-}
-
-export const TESTIMONIAL_SLOTS: TestimonialPlaceholder[] = [
-  {
-    id: 'testimoni-01',
-    slotLabel: 'Slot Testimoni Jamaah 01',
-    programTag: 'Program Umroh · Menunggu Publikasi Resmi',
-    quote:
-      'Ruang ini disiapkan untuk menampilkan cerita perjalanan, kesan pelayanan, dan pengalaman ibadah autentik dari jamaah Samara Travel setelah dokumentasi ulasan resmi diterima.',
-    jamaahName: 'Nama Jamaah (Akan Ditampilkan)',
-    originNote: 'Asal Kota & Periode Keberangkatan Resmi',
-  },
-  {
-    id: 'testimoni-02',
-    slotLabel: 'Slot Testimoni Jamaah 02',
-    programTag: 'Program Keluarga · Menunggu Publikasi Resmi',
-    quote:
-      'Kami hanya menampilkan testimoni nyata yang telah disetujui oleh jamaah. Pengalaman nyata seputar bimbingan manasik, kenyamanan hotel, dan pendampingan tim akan diterbitkan di sini.',
-    jamaahName: 'Nama Jamaah (Akan Ditampilkan)',
-    originNote: 'Asal Kota & Periode Keberangkatan Resmi',
-  },
-  {
-    id: 'testimoni-03',
-    slotLabel: 'Slot Testimoni Jamaah 03',
-    programTag: 'Program Haji / Konsultasi · Menunggu Publikasi Resmi',
-    quote:
-      'Setiap ulasan jamaah menjadi cerminan amanah bagi Samara Travel. Slot ini terhubung dengan struktur konten yang siap diperbarui oleh tim admin.',
-    jamaahName: 'Nama Jamaah (Akan Ditampilkan)',
-    originNote: 'Asal Kota & Periode Keberangkatan Resmi',
   },
 ];
 
@@ -521,17 +565,13 @@ export type GalleryCategory =
   | 'Semua'
   | 'Keberangkatan Jamaah'
   | 'Aktivitas Ibadah'
-  | 'Kebersamaan Jamaah'
-  | 'Hotel dan Fasilitas'
-  | 'Kegiatan Manasik';
+  | 'Kebersamaan Jamaah';
 
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'Semua',
   'Keberangkatan Jamaah',
   'Aktivitas Ibadah',
   'Kebersamaan Jamaah',
-  'Hotel dan Fasilitas',
-  'Kegiatan Manasik',
 ];
 
 export interface GalleryItem {
@@ -584,22 +624,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Kehangatan silaturahmi dan kekompakan jamaah selama menjalankan rangkaian ibadah bersama rombongan.',
     imageUrl: '/assets/aistudio/image_f249e9c9.png',
   },
-  {
-    id: 'gal-hotel-1',
-    category: 'Hotel dan Fasilitas',
-    title: 'Standar Kenyamanan Akomodasi',
-    caption:
-      'Ilustrasi konsep kenyamanan ruang istirahat yang tenang untuk menunjang kebugaran jamaah selama di Tanah Suci.',
-    imageUrl: GENERATED_IMAGES.luxuryHospitality,
-  },
-  {
-    id: 'gal-manasik-1',
-    category: 'Kegiatan Manasik',
-    title: 'Pembekalan & Bimbingan Manasik',
-    caption:
-      'Slot arsip resmi sesi pemaparan tata cara ibadah, doa, serta persiapan teknis sebelum keberangkatan.',
-    isEditorialSlot: true,
-  },
 ];
 
 export interface FaqItem {
@@ -637,7 +661,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-5',
     question: 'Bagaimana cara berkonsultasi?',
     answer:
-      'Anda dapat langsung menekan tombol "Konsultasi Gratis" atau ikon WhatsApp yang terhubung ke nomor resmi 082142493279, atau mengisi formulir konsultasi di bagian bawah halaman ini untuk menyampaikan rencana keberangkatan dan pertanyaan Anda.',
+      'Anda dapat langsung menekan tombol "Konsultasi Gratis" atau ikon WhatsApp yang terhubung ke nomor utama 08131369767, memilih kontak mitra wilayah terdekat (Bekasi, Jakarta, atau Tangerang) pada bagian Kontak, atau mengisi formulir konsultasi di bagian bawah halaman ini.',
   },
   {
     id: 'faq-6',

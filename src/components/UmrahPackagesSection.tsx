@@ -40,13 +40,16 @@ function PackageImage({
 
   if (pkg.posterUrl) {
     return (
-      <div className="relative w-full h-full bg-gradient-to-b from-[#0E3128] to-[#081F19] flex items-center justify-center p-2.5">
+      <div className="relative w-full h-full bg-[#0E3128]">
         <img
-          src={pkg.posterUrl}
-          alt={pkg.posterAlt ?? pkg.imageAlt}
+          src={pkg.imageUrl}
+          alt={pkg.imageAlt}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="w-full h-full object-contain rounded transition-transform duration-500 group-hover:scale-[1.02]"
+          onClick={onOpenPoster ? () => onOpenPoster(pkg) : undefined}
+          className={`w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] ${
+            onOpenPoster ? 'cursor-pointer' : ''
+          }`}
           loading="lazy"
         />
         {onOpenPoster && (
@@ -54,9 +57,9 @@ function PackageImage({
             type="button"
             onClick={() => onOpenPoster(pkg)}
             aria-label={`Perbesar poster ${pkg.name}`}
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#0B2820]/85 hover:bg-[#C6A45C] hover:text-[#123D32] border border-[#C6A45C]/40 rounded-md backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-[#0B2820]/80 hover:bg-[#C6A45C] hover:text-[#123D32] border border-[#C6A45C]/45 rounded-md backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <Expand className="w-3.5 h-3.5" />
+            <Expand className="w-3 h-3" />
             <span>Lihat Poster</span>
           </button>
         )}
@@ -156,7 +159,7 @@ export function UmrahPackagesSection() {
               className="group bg-[#F7F3E9]/55 rounded-xl border border-[#123D32]/12 overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="aspect-[4/3] w-full overflow-hidden relative bg-[#123D32]">
+                <div className="aspect-video w-full overflow-hidden relative bg-[#123D32]">
                   <PackageImage pkg={pkg} onOpenPoster={setPosterPreviewPkg} />
                   {!pkg.posterUrl && (
                     <div

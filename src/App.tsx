@@ -1,6 +1,7 @@
 import React from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AdvantagesSection } from './components/AdvantagesSection';
+import { BannerSection } from './components/BannerSection';
 import { DestinationsSection } from './components/DestinationsSection';
 import { FaqAndConsultationSection } from './components/FaqAndConsultationSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -9,7 +10,6 @@ import { GallerySection } from './components/GallerySection';
 import { HajjSection } from './components/HajjSection';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { UmrahPackagesSection } from './components/UmrahPackagesSection';
 
 export default function App() {
@@ -18,12 +18,12 @@ export default function App() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <BannerSection />
         <AdvantagesSection />
         <UmrahPackagesSection />
         <HajjSection />
         <DestinationsSection />
         <AboutSection />
-        <TestimonialsSection />
         <GallerySection />
         <FaqAndConsultationSection />
       </main>

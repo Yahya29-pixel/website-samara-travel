@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { label: 'Paket Haji', href: '#paket-haji' },
   { label: 'Tentang Kami', href: '#tentang-kami' },
   { label: 'Galeri', href: '#galeri' },
-  { label: 'Testimoni', href: '#testimoni' },
   { label: 'Kontak', href: '#kontak' },
 ];
 

@@ -18,7 +18,6 @@ const FOOTER_LINKS = [
   { label: 'Destinasi', href: '#destinasi' },
   { label: 'Tentang Kami', href: '#tentang-kami' },
   { label: 'Galeri', href: '#galeri' },
-  { label: 'Testimoni', href: '#testimoni' },
   { label: 'FAQ', href: '#faq' },
 ];
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Download, ExternalLink, FileText, ShieldCheck, X } from 'lucide-react';
 import {
   ABOUT_TABS,
+  KETUA_SAMARA_INFO,
   LEGAL_PARTNER_INFO,
   NEM_TOUR_LOGO_URL,
   SAMARA_LOGO_URL,
@@ -14,6 +15,7 @@ export function AboutSection() {
   const [imageFailed, setImageFailed] = useState(false);
   const [samaraLogoFailed, setSamaraLogoFailed] = useState(false);
   const [partnerLogoFailed, setPartnerLogoFailed] = useState(false);
+  const [ketuaPhotoFailed, setKetuaPhotoFailed] = useState(false);
   const [showPdfModal, setShowPdfModal] = useState(false);
 
   const currentTab = ABOUT_TABS.find((t) => t.id === activeTabId) ?? ABOUT_TABS[0];
@@ -31,17 +33,17 @@ export function AboutSection() {
     <section id="tentang-kami" className="py-20 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Visual Column */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="relative rounded-xl overflow-hidden border border-[#123D32]/12 bg-[#123D32] flex-1 min-h-[340px] lg:min-h-full">
+          {/* Visual & Leadership Column */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <div className="relative rounded-xl overflow-hidden border border-[#123D32]/12 bg-[#123D32] aspect-[2/3] lg:aspect-auto lg:flex-1 min-h-[420px]">
               {!imageFailed ? (
                 <img
-                  src="/assets/aistudio/image_14e213ef.png"
-                  alt="Menara Masjidil Haram dan kawasan Abraj Al Bait Makkah — Perjalanan Suci, Kenangan Abadi"
+                  src="/assets/aistudio/23ca8316-7285-47df-b00d-e69d7ccaaa87_7e2da88c.png"
+                  alt="Sepasang jamaah berihram menghadap Ka'bah dan Menara Abraj Al Bait saat senja — Teman Perjalanan Menuju Baitullah, Perjalanan Suci, Kenangan Abadi"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center islamic-lattice-dark">
@@ -50,7 +52,7 @@ export function AboutSection() {
                 </div>
               )}
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0B2820]/85 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#0B2820]/90 via-[#0B2820]/20 to-transparent"
                 aria-hidden="true"
               />
               <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -62,6 +64,38 @@ export function AboutSection() {
                 </p>
               </div>
             </div>
+
+            {/* Ketua Samara Travel Card */}
+            <figure className="rounded-xl border border-[#C6A45C]/45 bg-[#F7F3E9] p-4 sm:p-5 flex items-center gap-4 sm:gap-5">
+              <div className="w-24 sm:w-28 aspect-[3/4] rounded-lg overflow-hidden bg-white border border-[#C6A45C]/50 shrink-0 shadow-sm">
+                {!ketuaPhotoFailed ? (
+                  <img
+                    src={KETUA_SAMARA_INFO.photoUrl}
+                    alt={`${KETUA_SAMARA_INFO.name} — ${KETUA_SAMARA_INFO.role}`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setKetuaPhotoFailed(true)}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#123D32]">
+                    <SamaraBrandMark className="w-8 h-8" />
+                  </div>
+                )}
+              </div>
+
+              <figcaption className="min-w-0">
+                <p className="text-xs font-semibold tracking-[0.15em] text-[#8C6D2E] uppercase">
+                  Pimpinan Samara Travel
+                </p>
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#123D32] mt-0.5 leading-snug">
+                  {KETUA_SAMARA_INFO.name}
+                </h3>
+                <p className="text-sm font-medium text-[#123D32]/85 mt-1">
+                  {KETUA_SAMARA_INFO.role}
+                </p>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Content Column */}

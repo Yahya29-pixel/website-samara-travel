@@ -68,7 +68,7 @@ export function GallerySection() {
   const activeItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <section id="galeri" className="py-20 lg:py-24 bg-white">
+    <section id="galeri" className="py-20 lg:py-24 bg-white border-t border-[#123D32]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-10">
           <p className="text-xs font-semibold tracking-[0.18em] text-[#8C6D2E] uppercase mb-2">
@@ -82,8 +82,8 @@ export function GallerySection() {
           </h2>
           <GeometricDivider />
           <p className="mt-4 text-sm sm:text-base text-[#123D32]/75 leading-relaxed">
-            Ruang dokumentasi keberangkatan jamaah, aktivitas ibadah, kebersamaan di Tanah Suci,
-            kenyamanan akomodasi, serta kegiatan manasik.
+            Dokumentasi keberangkatan jamaah, aktivitas ibadah, serta kebersamaan rombongan di
+            Tanah Suci.
           </p>
         </div>
 

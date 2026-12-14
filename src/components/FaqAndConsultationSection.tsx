@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronDown, MessageCircle, Send } from 'lucide-react';
-import { FAQ_ITEMS, buildWhatsAppUrl } from '../data/travelData';
+import { CheckCircle2, ChevronDown, ExternalLink, MessageCircle, Send } from 'lucide-react';
+import {
+  FAQ_ITEMS,
+  WHATSAPP_CONTACTS,
+  WHATSAPP_NUMBER,
+  buildWhatsAppUrl,
+} from '../data/travelData';
 import { GeometricDivider } from './IslamicOrnament';
 
 export function FaqAndConsultationSection() {
@@ -10,10 +15,12 @@ export function FaqAndConsultationSection() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [program, setProgram] = useState('Umroh Reguler');
+  const [targetWaNumber, setTargetWaNumber] = useState(WHATSAPP_NUMBER);
   const [plannedMonth, setPlannedMonth] = useState('');
   const [notes, setNotes] = useState('');
   const [formError, setFormError] = useState('');
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [submittedTargetLabel, setSubmittedTargetLabel] = useState<string>('');
 
   const handleToggleFaq = (id: string) => {
     setOpenFaqId((prev) => (prev === id ? '' : id));
@@ -36,8 +43,11 @@ export function FaqAndConsultationSection() {
       return;
     }
 
+    const selectedContact =
+      WHATSAPP_CONTACTS.find((c) => c.waNumber === targetWaNumber) ?? WHATSAPP_CONTACTS[0];
+
     const messageLines = [
-      `Assalamu'alaikum Samara Travel.`,
+      `Assalamu'alaikum Samara Travel (${selectedContact.region}).`,
       `Saya ingin berkonsultasi mengenai perjalanan ibadah:`,
       `- Nama: ${trimmedName}`,
       `- No. WhatsApp: ${trimmedPhone}`,
@@ -47,7 +57,8 @@ export function FaqAndConsultationSection() {
       `Mohon informasi lebih lanjut. Terima kasih.`,
     ].filter(Boolean);
 
-    const waUrl = buildWhatsAppUrl(messageLines.join('\n'));
+    const waUrl = buildWhatsAppUrl(messageLines.join('\n'), selectedContact.waNumber);
+    setSubmittedTargetLabel(`${selectedContact.region} (${selectedContact.display})`);
     setSubmittedUrl(waUrl);
   };
 
@@ -115,34 +126,78 @@ export function FaqAndConsultationSection() {
         className="py-20 lg:py-24 bg-[#123D32] text-[#F7F3E9] islamic-lattice-dark relative"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* CTA Copy Column */}
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#DEC385] uppercase mb-3">
-                Konsultasi Perjalanan Ibadah
-              </p>
-              <h2
-                className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight"
-                style={{ textWrap: 'balance' }}
-              >
-                Perjalanan Menuju Baitullah Dimulai dari Satu Niat.
-              </h2>
-              <p className="mt-5 text-base sm:text-lg text-[#F7F3E9]/85 leading-relaxed max-w-xl">
-                Konsultasikan rencana perjalanan ibadah Anda bersama tim Samara Travel. Kami siap
-                membantu menjawab pertanyaan seputar jadwal, persyaratan dokumen, serta pilihan
-                program Haji dan Umroh.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-semibold text-[#123D32] bg-[#C6A45C] hover:bg-[#DEC385] rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* CTA & Regional WhatsApp Directory Column */}
+            <div className="lg:col-span-6 space-y-7">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.2em] text-[#DEC385] uppercase mb-3">
+                  Konsultasi Perjalanan Ibadah
+                </p>
+                <h2
+                  className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight"
+                  style={{ textWrap: 'balance' }}
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>Konsultasi Sekarang</span>
-                </a>
+                  Perjalanan Menuju Baitullah Dimulai dari Satu Niat.
+                </h2>
+                <p className="mt-5 text-base sm:text-lg text-[#F7F3E9]/85 leading-relaxed max-w-xl">
+                  Konsultasikan rencana perjalanan ibadah Anda bersama tim Samara Travel atau
+                  hubungi langsung mitra wilayah terdekat Anda di Jabodetabek.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-semibold text-[#123D32] bg-[#C6A45C] hover:bg-[#DEC385] rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    <span>Konsultasi Sekarang (08131369767)</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Regional Partner WhatsApp Directory */}
+              <div className="bg-[#0B2820]/85 border border-[#C6A45C]/30 rounded-xl p-5 sm:p-6">
+                <h3 className="font-serif text-lg font-semibold text-white mb-1">
+                  Kontak WhatsApp Resmi & Mitra Wilayah
+                </h3>
+                <p className="text-xs text-[#F7F3E9]/72 mb-4">
+                  Pilih nomor layanan utama atau mitra terdekat untuk terhubung langsung via
+                  WhatsApp.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {WHATSAPP_CONTACTS.map((contact) => (
+                    <a
+                      key={contact.id}
+                      href={buildWhatsAppUrl(
+                        `Assalamu'alaikum Samara Travel (${contact.region}). Saya ingin berkonsultasi mengenai perjalanan ibadah Haji dan Umroh. Terima kasih.`,
+                        contact.waNumber
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group flex items-center justify-between gap-3 p-3.5 rounded-lg border transition-colors ${
+                        contact.isPrimary
+                          ? 'sm:col-span-2 bg-[#C6A45C]/15 border-[#C6A45C]/60 hover:bg-[#C6A45C]/25'
+                          : 'bg-white/[0.04] border-white/12 hover:border-[#C6A45C]/50 hover:bg-white/[0.08]'
+                      }`}
+                    >
+                      <div>
+                        <p className="text-xs font-semibold text-[#DEC385]">
+                          {contact.region} · {contact.label}
+                        </p>
+                        <p className="text-sm sm:text-base font-semibold text-white mt-0.5 tabular-nums">
+                          {contact.display}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#DEC385] group-hover:text-white shrink-0">
+                        <span>Chat</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -153,7 +208,7 @@ export function FaqAndConsultationSection() {
                   Formulir Konsultasi Cepat
                 </h3>
                 <p className="text-sm text-[#123D32]/70 mb-6">
-                  Isi data singkat di bawah ini untuk langsung terhubung ke WhatsApp resmi kami.
+                  Pilih kantor tujuan atau mitra wilayah untuk langsung terhubung via WhatsApp.
                 </p>
 
                 {submittedUrl ? (
@@ -164,8 +219,7 @@ export function FaqAndConsultationSection() {
                         Pesan Konsultasi Siap Dikirim
                       </h4>
                       <p className="text-sm text-[#123D32]/75 mt-1">
-                        Klik tombol di bawah untuk melanjutkan percakapan ke WhatsApp resmi Samara
-                        Travel.
+                        Tujuan: <span className="font-semibold">{submittedTargetLabel}</span>
                       </p>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
@@ -222,7 +276,7 @@ export function FaqAndConsultationSection() {
                           htmlFor="consult-phone"
                           className="block text-xs font-semibold text-[#123D32] mb-1.5"
                         >
-                          Nomor WhatsApp
+                          Nomor WhatsApp Anda
                         </label>
                         <input
                           id="consult-phone"
@@ -263,20 +317,41 @@ export function FaqAndConsultationSection() {
 
                       <div>
                         <label
-                          htmlFor="consult-month"
+                          htmlFor="consult-target"
                           className="block text-xs font-semibold text-[#123D32] mb-1.5"
                         >
-                          Rencana Keberangkatan (Opsional)
+                          Hubungi Wilayah / Mitra
                         </label>
-                        <input
-                          id="consult-month"
-                          type="text"
-                          value={plannedMonth}
-                          onChange={(e) => setPlannedMonth(e.target.value)}
-                          placeholder="Contoh: Akhir tahun / Ramadhan"
+                        <select
+                          id="consult-target"
+                          value={targetWaNumber}
+                          onChange={(e) => setTargetWaNumber(e.target.value)}
                           className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#123D32]/20 bg-[#F7F3E9]/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]"
-                        />
+                        >
+                          {WHATSAPP_CONTACTS.map((contact) => (
+                            <option key={contact.id} value={contact.waNumber}>
+                              {contact.region} ({contact.display})
+                            </option>
+                          ))}
+                        </select>
                       </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="consult-month"
+                        className="block text-xs font-semibold text-[#123D32] mb-1.5"
+                      >
+                        Rencana Keberangkatan (Opsional)
+                      </label>
+                      <input
+                        id="consult-month"
+                        type="text"
+                        value={plannedMonth}
+                        onChange={(e) => setPlannedMonth(e.target.value)}
+                        placeholder="Contoh: Juni 2027 / Ramadhan"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#123D32]/20 bg-[#F7F3E9]/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]"
+                      />
                     </div>
 
                     <div>
