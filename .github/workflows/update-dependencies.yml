@@ -12,21 +12,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Mengambil kode website dari repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Menyiapkan Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Memasang dan memperbarui dependency
       - name: Update dependencies
         run: npm install
 
-      # Menyimpan package-lock.json ke GitHub
       - name: Commit updated lockfile
         run: |
           git config user.name "github-actions[bot]"
