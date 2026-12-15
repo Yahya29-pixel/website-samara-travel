@@ -28,7 +28,7 @@ function GalleryVisual({
         className={`w-full h-full transition-transform duration-500 ${
           contain
             ? 'object-contain'
-            : 'object-cover object-top group-hover:scale-[1.04]'
+            : `object-cover ${item.objectPosition ?? 'object-top'} group-hover:scale-[1.04]`
         }`}
       />
     );

@@ -267,7 +267,7 @@ export function AboutSection() {
             {/* Always-Visible Official Partner & SK Izin PPIU Card */}
             <div className="rounded-xl border border-[#C6A45C]/40 bg-[#F7F3E9] p-5 sm:p-6 flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex items-center gap-3 shrink-0">
                   {!samaraLogoFailed ? (
                     <img
                       src={SAMARA_LOGO_URL}
@@ -281,10 +281,6 @@ export function AboutSection() {
                       <SamaraBrandMark className="w-8 h-8" />
                     </div>
                   )}
-
-                  <span className="text-xs font-semibold text-[#8C6D2E]" aria-hidden="true">
-                    ×
-                  </span>
 
                   {!partnerLogoFailed ? (
                     <img

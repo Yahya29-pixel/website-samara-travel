@@ -580,6 +580,7 @@ export interface GalleryItem {
   title: string;
   caption: string;
   imageUrl?: string;
+  objectPosition?: string;
   isEditorialSlot?: boolean;
 }
 
@@ -623,6 +624,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Kehangatan silaturahmi dan kekompakan jamaah selama menjalankan rangkaian ibadah bersama rombongan.',
     imageUrl: '/assets/aistudio/image_f249e9c9.png',
+  },
+  {
+    id: 'gal-jabal-rahmah-2021',
+    category: 'Kebersamaan Jamaah',
+    title: 'Ziarah Jabal Rahmah 2021',
+    caption: "Tour ziarah ke Jabal Rahmah bersama Jama'ah Samara tahun 2021",
+    imageUrl:
+      '/assets/aistudio/Tour_ziarah_ke_Jabal_Rahmah_bersama_Jama_ah_Samara_tahun_2021_28cc4690.jpeg',
+    objectPosition: 'object-[center_42%]',
   },
 ];
 
